@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,12 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="임의의 정사각행렬의 역행렬을 계산하고 가우스-조르당 소거법 과정을 확인하는 수학 계산기">
   <title>Matrix Lab | 역행렬 계산기</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/matrix.js" defer></script>
-  <script src="js/inverse.js" defer></script>
-  <script src="js/display.js" defer></script>
-  <script src="js/main.js" defer></script>
+
+  <!-- 수정: 실제 파일 위치에 맞게 경로 변경 -->
+  <link rel="stylesheet" href="./style.css">
+
+  <script src="./matrix.js" defer></script>
+  <script src="./inverse.js" defer></script>
+  <script src="./display.js" defer></script>
+  <script src="./main.js" defer></script>
 </head>
+
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Matrix Lab 홈">
@@ -24,7 +29,9 @@
     <section class="hero">
       <p class="eyebrow">INVERSE MATRIX CALCULATOR</p>
       <h1>역행렬 계산기</h1>
-      <p class="hero-description">정사각행렬을 입력하고 역행렬과 계산 과정을 단계별로 확인해 보세요.</p>
+      <p class="hero-description">
+        정사각행렬을 입력하고 역행렬과 계산 과정을 단계별로 확인해 보세요.
+      </p>
     </section>
 
     <section class="panel input-panel" aria-labelledby="input-heading">
@@ -52,6 +59,7 @@
             <option value="10">10 × 10</option>
           </select>
         </label>
+
         <div class="toolbar-actions">
           <label class="example-control" for="example-select">
             예제
@@ -63,21 +71,28 @@
               <option value="three">3×3 예제</option>
             </select>
           </label>
-          <button class="button button-quiet" id="clear-button" type="button">초기화</button>
+
+          <button class="button button-quiet" id="clear-button" type="button">
+            초기화
+          </button>
         </div>
       </div>
 
-      <div id="matrix-input" class="matrix-input" aria-label="행렬 원소 입력 영역"></div>
+      <div id="matrix-input" class="matrix-input"
+           aria-label="행렬 원소 입력 영역"></div>
+
       <div class="input-footer">
         <p class="hint">각 칸에 정수 또는 소수를 입력하세요. 예: -2, 0, 3.5</p>
         <button class="button button-primary" id="calculate-button" type="button">
           역행렬 계산 <span aria-hidden="true">→</span>
         </button>
       </div>
+
       <p id="input-error" class="message error-message" role="alert" hidden></p>
     </section>
 
-    <section id="result-section" class="panel result-panel" aria-labelledby="result-heading" hidden>
+    <section id="result-section" class="panel result-panel"
+             aria-labelledby="result-heading" hidden>
       <div class="section-heading">
         <div>
           <p class="eyebrow">02 / RESULT</p>
@@ -85,11 +100,13 @@
         </div>
         <span id="result-status" class="status"></span>
       </div>
+
       <div id="result-summary" class="result-summary"></div>
       <div id="result-matrices" class="result-matrices"></div>
     </section>
 
-    <section id="steps-section" class="panel" aria-labelledby="steps-heading" hidden>
+    <section id="steps-section" class="panel"
+             aria-labelledby="steps-heading" hidden>
       <div class="section-heading">
         <div>
           <p class="eyebrow">03 / PROCESS</p>
@@ -97,14 +114,18 @@
         </div>
         <span class="step-tag">가우스-조르당 소거법</span>
       </div>
+
       <p class="section-description">
-        원래 행렬 A의 오른쪽에 단위행렬 I를 붙인 확장행렬 [A | I]에 기본 행 연산을 적용합니다.
+        원래 행렬 A의 오른쪽에 단위행렬 I를 붙인 확장행렬 [A | I]에
+        기본 행 연산을 적용합니다.
         왼쪽이 I가 되면 오른쪽에는 A의 역행렬이 남습니다.
       </p>
+
       <div id="steps-list" class="steps-list"></div>
     </section>
 
-    <section id="check-section" class="panel" aria-labelledby="check-heading" hidden>
+    <section id="check-section" class="panel"
+             aria-labelledby="check-heading" hidden>
       <div class="section-heading">
         <div>
           <p class="eyebrow">04 / VERIFICATION</p>
@@ -112,13 +133,20 @@
         </div>
         <span class="step-tag">A × A⁻¹ = I</span>
       </div>
-      <p class="section-description">원래 행렬과 계산한 역행렬을 곱해 단위행렬이 나오는지 확인합니다.</p>
+
+      <p class="section-description">
+        원래 행렬과 계산한 역행렬을 곱해 단위행렬이 나오는지 확인합니다.
+      </p>
+
       <div id="check-result"></div>
     </section>
 
     <footer class="site-footer">
       <p><b>MATRIX LAB</b> · 고등학교 수학 심화 탐구 프로젝트</p>
-      <p>계산 결과는 JavaScript의 부동소수점 연산을 사용하므로 소수점 아래에서 근삿값이 표시될 수 있습니다.</p>
+      <p>
+        계산 결과는 JavaScript의 부동소수점 연산을 사용하므로
+        소수점 아래에서 근삿값이 표시될 수 있습니다.
+      </p>
     </footer>
   </main>
 </body>
